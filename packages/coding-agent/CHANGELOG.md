@@ -17,9 +17,11 @@
   fallback responses carrying errors such as `Not logged in` cannot emit an immediate or delayed green
   `Fallback model responded` notice ([#803](https://github.com/code-yeongyu/senpi/pull/803)).
 - Windows shutdown no longer dies with an uncaught `Error: spawn taskkill ENOENT` when `%SystemRoot%\System32` is
-  missing from PATH. The tracked-detached-child kill now runs the absolute `System32\taskkill.exe` synchronously, so a
-  shutdown that exits in the same tick still terminates the tree, and falls back to killing the direct child when the
-  launcher cannot start ([#807](https://github.com/code-yeongyu/senpi/pull/807)).
+  missing from PATH. The tracked-detached-child kill now tries every absolute `System32` / `Sysnative` `taskkill.exe`
+  before the PATH-resolved name, runs synchronously so a shutdown that exits in the same tick still terminates the
+  tree, and degrades to killing the direct child only when no launcher starts at all
+  ([#812](https://github.com/code-yeongyu/senpi/issues/812),
+  [#807](https://github.com/code-yeongyu/senpi/pull/807)).
 
 ### New Features
 
