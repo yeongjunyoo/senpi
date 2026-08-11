@@ -16,6 +16,10 @@
   authenticated ambient Claude CLI is usable. Empty sentinel credentials and logged-out local CLIs are skipped, and
   fallback responses carrying errors such as `Not logged in` cannot emit an immediate or delayed green
   `Fallback model responded` notice ([#803](https://github.com/code-yeongyu/senpi/pull/803)).
+- Windows shutdown no longer dies with an uncaught `Error: spawn taskkill ENOENT` when `%SystemRoot%\System32` is
+  missing from PATH. The tracked-detached-child kill now launches the absolute `System32\taskkill.exe`, handles the
+  asynchronous spawn `error` event that the previous `try`/`catch` could never observe, and falls back to killing the
+  direct child so shutdown still terminates it.
 
 ### New Features
 
